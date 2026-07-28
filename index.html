@@ -1,1 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCT 521 · Cleanroom Microbiology — MCQ Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F3F6F4;
+    --surface:#FFFFFF;
+    --surface-2:#EAF0EC;
+    --surface-3:#E1EAE4;
+    --ink:#142621;
+    --ink-soft:#5B6D66;
+    --ink-faint:#8A9B94;
+    --line:#DBE4DE;
+    --accent:#1C8F5A;
+    --accent-deep:#0F5C3A;
+    --accent-tint:#E4F3EB;
+    --amber:#B5761A;
+    --amber-tint:#FBF0DE;
+    --wrong:#C1443A;
+    --wrong-tint:#FBEBE9;
+    --radius:14px;
+    --radius-sm:8px;
+    --shadow:0 1px 2px rgba(20,38,33,0.04), 0 8px 24px -12px rgba(20,38,33,0.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+  button{font-family:inherit;cursor:pointer;}
+  a{color:inherit;}
 
+  /* ---------- shell ---------- */
+  #app{
+    max-width:920px;
+    margin:0 auto;
+    padding:28px 20px 64px;
+  }
+  @media (min-width:700px){
+    #app{padding:48px 32px 80px;}
+  }
+
+  /* ---------- home header ---------- */
+  .eyebrow{
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow .tick{
+    width:7px;height:7px;background:var(--accent);border-radius:2px;
+    flex:none;
+  }
+  .home-title{
+    font-size:clamp(28px,5vw,42px);
+    line-height:1.08;
+    font-weight:700;
+    margin:0 0 12px;
+    letter-spacing:-0.01em;
+  }
+  .home-sub{
+    color:var(--ink-soft);
+    font-size:15.5px;
+    line-height:1.6;
+    max-width:56ch;
+    margin:0 0 6px;
+  }
+  .home-meta{
+    color:var(--ink-faint);
+    font-size:12.5px;
+    margin:18px 0 34px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .home-meta span{display:inline-flex;align-items:center;gap:6px;}
+  .home-meta b{color:var(--ink-soft);font-weight:600;}
+
+  /* ---------- section grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  @media (min-width:640px){
+    .grid{grid-template-columns:1fr 1fr;}
+  }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 18px 16px;
+    text-align:left;
+    box-shadow:var(--shadow);
+    position:relative;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .card:hover{
+    transform:translateY(-2px);
+    border-color:var(--accent);
+    box-shadow:0 1px 2px rgba(20,38,33,0.05), 0 14px 28px -14px rgba(15,92,58,0.28);
+  }
+  .card:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px;}
+  .card-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .code-badge{
+    font-size:11px;
+    letter-spacing:0.08em;
+    font-weight:600;
+    background:var(--accent-tint);
+    color:var(--accent-deep);
+    padding:4px 8px;
+    border-radius:6px;
+    white-space:nowrap;
+  }
+  .range-badge{
+    font-size:11px;
+    letter-spacing:0.04em;
+    color:var(--ink-faint);
+    white-space:nowrap;
+    padding-top:5px;
+  }
+  .card-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:17.5px;
+    line-height:1.3;
+    margin:0;
+  }
+  .card-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:auto;
+    padding-top:10px;
+    border-top:1px dashed var(--line);
+  }
+  .qcount{
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .best{
+    font-size:11px;
+    font-weight:600;
+    padding:3px 7px;
+    border-radius:6px;
+  }
+  .best.none{color:var(--ink-faint);background:var(--surface-2);}
+  .best.ok{color:var(--accent-deep);background:var(--accent-tint);}
+  .best.mid{color:var(--amber);background:var(--amber-tint);}
+  .best.low{color:var(--wrong);background:var(--wrong-tint);}
+
+  footer.note{
+    margin-top:40px;
+    color:var(--ink-faint);
+    font-size:12px;
+    line-height:1.7;
+    border-top:1px solid var(--line);
+    padding-top:18px;
+  }
+
+  /* ---------- quiz top bar ---------- */
+  .quiz-topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+  }
+  .back-btn{
+    background:none;border:none;color:var(--ink-soft);
+    font-size:13.5px;font-weight:600;
+    display:flex;align-items:center;gap:6px;
+    padding:6px 2px;
+    border-radius:6px;
+  }
+  .back-btn:hover{color:var(--accent-deep);}
+  .back-btn:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px;}
+
+  .quiz-stats{
+    display:flex;gap:8px;align-items:center;
+  }
+  .stat-pill{
+    font-size:11.5px;
+    padding:5px 10px;
+    border-radius:999px;
+    background:var(--surface-2);
+    color:var(--ink-soft);
+    font-weight:600;
+    letter-spacing:0.02em;
+    white-space:nowrap;
+  }
+  .stat-pill.score{background:var(--accent-tint);color:var(--accent-deep);}
+
+  .quiz-heading{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:19px;
+    margin:2px 0 14px;
+  }
+
+  .progress-track{
+    height:6px;background:var(--surface-3);border-radius:999px;overflow:hidden;margin-bottom:26px;
+  }
+  .progress-fill{
+    height:100%;background:var(--accent);border-radius:999px;
+    transition:width .3s ease;
+  }
+
+  /* ---------- question card ---------- */
+  .qcard{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .qcard-top{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+    margin-bottom:12px;
+  }
+  .slide-tag{
+    font-size:10.5px;
+    letter-spacing:0.08em;
+    color:var(--ink-faint);
+    background:var(--surface-2);
+    padding:3px 8px;
+    border-radius:6px;
+    white-space:nowrap;
+    flex:none;
+  }
+  .qtext{
+    font-size:17px;
+    line-height:1.5;
+    font-weight:600;
+    margin:0 0 20px;
+    color:var(--ink);
+  }
+
+  .options{
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .opt{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    text-align:left;
+    width:100%;
+    background:var(--surface);
+    border:1.5px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:12px 14px;
+    font-size:14.5px;
+    line-height:1.45;
+    color:var(--ink);
+    transition:border-color .12s ease, background .12s ease;
+  }
+  .opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-tint);}
+  .opt:focus-visible{outline:2px solid var(--accent-deep);outline-offset:2px;}
+  .opt:disabled{cursor:default;}
+  .opt-letter{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;font-weight:600;
+    color:var(--ink-faint);
+    background:var(--surface-2);
+    border-radius:5px;
+    width:22px;height:22px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:1px;
+  }
+  .opt.correct{border-color:var(--accent);background:var(--accent-tint);}
+  .opt.correct .opt-letter{background:var(--accent);color:#fff;}
+  .opt.incorrect{border-color:var(--wrong);background:var(--wrong-tint);}
+  .opt.incorrect .opt-letter{background:var(--wrong);color:#fff;}
+  .opt.dim{opacity:0.55;}
+
+  .feedback{
+    margin-top:18px;
+    padding:14px 16px;
+    border-radius:var(--radius-sm);
+    font-size:13.5px;
+    line-height:1.6;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+  }
+  .feedback.correct{background:var(--accent-tint);border-color:#BFE3D2;}
+  .feedback.incorrect{background:var(--wrong-tint);border-color:#F1C9C5;}
+  .feedback-label{
+    font-weight:700;font-size:12.5px;
+    letter-spacing:0.02em;
+    display:block;margin-bottom:4px;
+  }
+  .feedback.correct .feedback-label{color:var(--accent-deep);}
+  .feedback.incorrect .feedback-label{color:var(--wrong);}
+  .feedback-body{color:var(--ink-soft);}
+
+  .next-row{
+    display:flex;justify-content:flex-end;margin-top:20px;
+  }
+  .btn{
+    border:none;
+    border-radius:var(--radius-sm);
+    padding:11px 20px;
+    font-size:14px;
+    font-weight:600;
+    background:var(--accent);
+    color:#fff;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:background .12s ease, transform .12s ease;
+  }
+  .btn:hover{background:var(--accent-deep);}
+  .btn:active{transform:translateY(1px);}
+  .btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .btn.outline{
+    background:transparent;color:var(--accent-deep);border:1.5px solid var(--accent);
+  }
+  .btn.outline:hover{background:var(--accent-tint);}
+  .btn.ghost{
+    background:transparent;color:var(--ink-soft);border:1.5px solid var(--line);
+  }
+  .btn.ghost:hover{border-color:var(--ink-soft);color:var(--ink);}
+
+  /* ---------- results ---------- */
+  .results-hero{
+    text-align:center;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:38px 24px 30px;
+    box-shadow:var(--shadow);
+    margin-bottom:24px;
+  }
+  .results-score{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:56px;
+    line-height:1;
+    color:var(--accent-deep);
+    margin-bottom:6px;
+  }
+  .results-frac{font-size:0.4em;color:var(--ink-faint);font-weight:600;margin-left:4px;}
+  .results-label{
+    font-size:14px;color:var(--ink-soft);margin-bottom:20px;
+  }
+  .results-actions{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  }
+  .review-heading{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;font-size:16px;
+    margin:30px 0 14px;
+  }
+  .review-item{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:14px 16px;
+    margin-bottom:10px;
+    font-size:13.5px;
+    line-height:1.6;
+  }
+  .review-item .rq{font-weight:600;margin-bottom:8px;color:var(--ink);}
+  .review-item .ryour{color:var(--wrong);margin-bottom:3px;}
+  .review-item .rcorrect{color:var(--accent-deep);margin-bottom:8px;}
+  .review-item .rexp{color:var(--ink-soft);}
+  .review-item .rslide{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-faint);
+    display:inline-block;margin-bottom:8px;
+  }
+  .all-correct{
+    text-align:center;color:var(--ink-soft);font-size:13.5px;padding:8px 0 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+const QUIZ_DATA = {"sections": [{"id": "sec1", "title": "Contamination Sources & Environmental Control", "range": "Slides 2–10", "questions": [{"slide": 2, "q": "According to the introduction, controlling the production environment is especially important in which industries?", "options": ["Pharmaceutical, food, cosmetic, and biotechnology", "Only pharmaceutical industries", "Automotive and textile industries", "Only food and beverage industries"], "correct": 0, "exp": "The slide names pharmaceutical, food, cosmetic, and biotechnology industries as needing careful environmental control."}, {"slide": 2, "q": "Implementing environmental control and safety measures is described as an essential component of what?", "options": ["Good Manufacturing Practice (GMP)", "Total Quality Management only", "ISO 9001 certification", "Occupational licensing"], "correct": 0, "exp": "The slide states these measures are essential components of Good Manufacturing Practice (GMP)."}, {"slide": 3, "q": "Per the slide, what is the largest source of microbial contamination in cleanrooms?", "options": ["Personnel (humans)", "Raw materials", "Air", "Water"], "correct": 0, "exp": "Humans are described as the largest source of contamination in cleanrooms, via skin, hair, nose, mouth, and clothing."}, {"slide": 3, "q": "Which organism is listed as a common contaminant carried by water rather than by personnel?", "options": ["Pseudomonas aeruginosa", "Staphylococcus aureus", "Staphylococcus epidermidis", "Micrococcus species"], "correct": 0, "exp": "Pseudomonas aeruginosa and Burkholderia cepacia are listed as common water contaminants, while the Staphylococci and Micrococcus are linked to personnel."}, {"slide": 3, "q": "What does airborne contamination increase during, according to the slide?", "options": ["Personnel movement", "Nighttime hours", "Equipment shutdown", "Rainy weather"], "correct": 0, "exp": "The slide states that airborne contamination increases during personnel movement."}, {"slide": 4, "q": "What can develop on poorly cleaned equipment and machinery?", "options": ["Biofilms", "Rust only", "Static charge", "Condensation"], "correct": 0, "exp": "The slide states that poorly cleaned equipment can develop biofilms, and residual product supports microbial growth."}, {"slide": 4, "q": "Why should incoming raw materials undergo microbiological testing?", "options": ["Because natural materials may contain bacteria, yeasts, and moulds", "Because they are always sterile", "Because testing is only cosmetic", "Because it replaces equipment cleaning"], "correct": 0, "exp": "Natural raw materials may harbour bacteria, yeasts, and moulds, so incoming materials should undergo microbiological testing."}, {"slide": 4, "q": "Which of the following is listed as part of 'Building and Facilities' as a contamination source?", "options": ["Drains and ventilation systems", "Employee lunchrooms", "Parking areas", "Marketing offices"], "correct": 0, "exp": "Floors, walls, ceilings, drains, and ventilation systems may harbour microorganisms."}, {"slide": 5, "q": "Which of these is listed as a bacterium found in production areas?", "options": ["Bacillus subtilis", "Aspergillus niger", "Saccharomyces cerevisiae", "Candida albicans"], "correct": 0, "exp": "Bacillus subtilis is listed under Bacteria; Aspergillus niger is a fungus and Saccharomyces cerevisiae is a yeast on this slide."}, {"slide": 5, "q": "Which organism appears under BOTH the 'Fungi' and 'Yeasts' categories on this slide?", "options": ["Candida albicans", "Penicillium", "Escherichia coli", "Bacillus subtilis"], "correct": 0, "exp": "Candida albicans is listed under both Fungi and Yeasts on this slide."}, {"slide": 6, "q": "What type of filter is used to filter air in a controlled environment (cleanroom)?", "options": ["HEPA filters", "Charcoal filters only", "Mesh screens", "UV filters"], "correct": 0, "exp": "The slide states that air is filtered using HEPA filters in a cleanroom."}, {"slide": 6, "q": "Besides air filtration, what else is maintained in a cleanroom according to the slide?", "options": ["Pressure differentials, temperature, and humidity", "Only lighting levels", "Only noise levels", "Only floor colour coding"], "correct": 0, "exp": "Pressure differentials are maintained, and temperature and humidity are controlled in a cleanroom."}, {"slide": 6, "q": "A Non-controlled Environment is described as being used for what kind of manufacturing?", "options": ["Low-risk manufacturing", "High-risk sterile manufacturing only", "Injectable drug manufacturing only", "Vaccine manufacturing only"], "correct": 0, "exp": "Non-controlled environments are used for low-risk manufacturing, though routine cleaning and monitoring are still required."}, {"slide": 7, "q": "What is environmental monitoring performed to determine?", "options": ["The microbiological quality of the production environment", "The financial cost of production", "The taste of the final product", "The marketing appeal of packaging"], "correct": 0, "exp": "Environmental monitoring is performed to determine the microbiological quality of the production environment."}, {"slide": 7, "q": "Which of the following is an objective of environmental monitoring listed on this slide?", "options": ["Evaluate effectiveness of cleaning and disinfection", "Increase production speed", "Reduce staff headcount", "Design new packaging"], "correct": 0, "exp": "Objectives include detecting contamination, evaluating cleaning/disinfection effectiveness, monitoring trends, and ensuring regulatory compliance."}, {"slide": 8, "q": "Which technique is listed under Air Monitoring methods?", "options": ["Settle plates", "Finger dabs", "Swab tests", "Glove prints"], "correct": 0, "exp": "Settle plates, active air samplers, and air filtration methods are listed under Air Monitoring."}, {"slide": 8, "q": "Which technique is listed under Personnel Monitoring methods?", "options": ["Gown monitoring", "Contact plates", "Settle plates", "Active air samplers"], "correct": 0, "exp": "Personnel Monitoring includes finger dabs, gown monitoring, and glove prints."}, {"slide": 8, "q": "Which technique is listed under Surface Monitoring methods?", "options": ["Contact plates and swab tests", "Finger dabs", "Settle plates", "Air filtration methods"], "correct": 0, "exp": "Surface Monitoring methods listed are contact plates and swab tests."}, {"slide": 9, "q": "Which of these is listed as a common disinfectant for cleaning and disinfection?", "options": ["70% ethanol", "Distilled vinegar", "Table salt solution", "Baking soda paste"], "correct": 0, "exp": "Common disinfectants listed include 70% ethanol, isopropyl alcohol, hydrogen peroxide, sodium hypochlorite, and quaternary ammonium compounds."}, {"slide": 9, "q": "Which of these is listed as part of Good Manufacturing Practice (GMP) for controlling microbial contamination?", "options": ["Controlled movement of personnel and materials", "Random employee scheduling", "Unrestricted facility access", "Ignoring equipment maintenance"], "correct": 0, "exp": "GMP elements listed include personnel hygiene, proper gowning, cleaning validation, equipment maintenance, and controlled movement of personnel and materials."}, {"slide": 10, "q": "Which sterilization method specifically uses ethylene oxide?", "options": ["Gas sterilization", "Steam sterilization (autoclaving)", "Dry heat sterilization", "Filtration"], "correct": 0, "exp": "Gas sterilization uses ethylene oxide, as listed among the sterilization methods."}, {"slide": 10, "q": "Which of these is listed as a sterilization method on this slide?", "options": ["Radiation", "Refrigeration", "Dilution", "Sedimentation"], "correct": 0, "exp": "Listed sterilization methods are steam sterilization (autoclaving), dry heat sterilization, filtration, radiation, and gas sterilization."}]}, {"id": "sec2", "title": "Biofilms, Safety Hazards & Air Microbiology Basics", "range": "Slides 11–20", "questions": [{"slide": 11, "q": "How is a biofilm defined on this slide?", "options": ["A community of microorganisms attached to a surface and enclosed in a self-produced extracellular matrix", "A single free-floating bacterial cell", "A type of HEPA filter coating", "A chemical disinfectant residue"], "correct": 0, "exp": "A biofilm is defined as a community of microorganisms attached to a surface and enclosed in a self-produced extracellular matrix."}, {"slide": 11, "q": "Where are biofilms especially common, according to the slide?", "options": ["Water systems and pipelines", "Dry storage shelves", "Paper packaging", "Employee break rooms"], "correct": 0, "exp": "Biofilms are described as common in water systems and pipelines."}, {"slide": 11, "q": "Which of these is listed as a control measure against biofilms?", "options": ["Routine monitoring", "Increasing humidity", "Reducing cleaning frequency", "Disabling disinfection schedules"], "correct": 0, "exp": "Control measures listed include regular sanitation, equipment maintenance, use of effective disinfectants, and routine monitoring."}, {"slide": 12, "q": "Which of these is classified as a Biological Hazard in the production environment?", "options": ["Infection of workers", "Toxic fumes", "Glass fragments", "Improper lifting"], "correct": 0, "exp": "Biological hazards listed include exposure to pathogenic microorganisms, cross-contamination between products, and infection of workers."}, {"slide": 12, "q": "Which of these is classified as a Chemical Hazard?", "options": ["Chemical residues on equipment", "Needle injuries", "Repetitive movements", "Dust"], "correct": 0, "exp": "Chemical hazards listed include exposure to cleaning agents/disinfectants, chemical residues on equipment, and toxic fumes."}, {"slide": 13, "q": "Which of these is classified as a Physical Hazard?", "options": ["Glass fragments", "Improper lifting", "Poor workstation design", "Repetitive movements"], "correct": 0, "exp": "Physical hazards listed include glass fragments, dust, metal particles, and needle injuries."}, {"slide": 13, "q": "Which of these is classified as an Ergonomic Hazard?", "options": ["Poor workstation design", "Metal particles", "Needle injuries", "Dust"], "correct": 0, "exp": "Ergonomic hazards listed include repetitive movements, improper lifting, and poor workstation design."}, {"slide": 14, "q": "Which of the following is listed as a required item of Personal Protective Equipment (PPE)?", "options": ["Hair covers", "Wristwatch", "Personal jewellery", "Casual footwear"], "correct": 0, "exp": "Listed PPE includes laboratory coats/coveralls, hair covers, face masks, gloves, safety goggles, and shoe covers."}, {"slide": 14, "q": "What does proper PPE use achieve, according to the slide?", "options": ["Reduces contamination of products and protects workers from hazardous exposure", "Increases production speed only", "Eliminates the need for cleaning", "Replaces environmental monitoring"], "correct": 0, "exp": "Proper PPE reduces contamination of products and protects workers from hazardous exposure."}, {"slide": 15, "q": "Which of these is listed as an important aseptic technique?", "options": ["Frequent hand washing", "Talking freely in clean areas", "Skipping glove disinfection", "Maximizing movement during sterile operations"], "correct": 0, "exp": "Listed aseptic techniques include frequent hand washing, proper gowning, avoiding unnecessary talking, regular glove disinfection, and minimizing movement."}, {"slide": 16, "q": "On this slide, which ISO Class is described as covering critical aseptic processing areas?", "options": ["ISO Class 5", "ISO Class 6", "ISO Class 7", "ISO Class 8"], "correct": 0, "exp": "This slide lists ISO Class 5 as critical aseptic processing areas."}, {"slide": 16, "q": "On this slide, what does a higher cleanliness classification correspond to?", "options": ["Lower allowable particle counts", "Higher allowable particle counts", "Higher humidity levels", "Lower temperature requirements"], "correct": 0, "exp": "The slide states that higher cleanliness corresponds to lower allowable particle counts."}, {"slide": 17, "q": "Which of these is listed as an importance of environmental microbiological control?", "options": ["Prevents product recalls", "Increases packaging costs", "Reduces regulatory oversight", "Eliminates the need for GMP"], "correct": 0, "exp": "Listed importances include ensuring sterility/quality, preventing product recalls, protecting safety, meeting regulatory requirements, reducing costs, and maintaining reputation."}, {"slide": 17, "q": "According to the Summary on this slide, microbiology of the production environment is particularly critical in which type of manufacturing?", "options": ["Pharmaceutical manufacturing", "Textile manufacturing", "Furniture manufacturing", "Electronics assembly"], "correct": 0, "exp": "The summary states these measures are particularly critical in pharmaceutical manufacturing, where contamination can seriously affect patient health."}, {"slide": 18, "q": "According to the introduction to air and water microbiology, does air support microbial growth?", "options": ["No, but it serves as a vehicle for transmission of microorganisms", "Yes, air is a major source of microbial nutrients", "Yes, air always supports rapid microbial multiplication", "No, air destroys all microorganisms instantly"], "correct": 0, "exp": "The slide states that although air does not support microbial growth, it serves as a vehicle for the transmission of microorganisms."}, {"slide": 18, "q": "Under what condition can water support microbial survival and multiplication?", "options": ["If it is inadequately treated", "Only if it is boiled", "Only if it is frozen", "Water can never support microbial survival"], "correct": 0, "exp": "The slide states water can support microbial survival and multiplication if inadequately treated."}, {"slide": 19, "q": "Why does air not naturally support microbial growth, according to this slide?", "options": ["Lack of nutrients and moisture", "Excess sunlight exposure", "High oxygen concentration", "Constant low temperature"], "correct": 0, "exp": "Air does not naturally support microbial growth due to lack of nutrients and moisture."}, {"slide": 19, "q": "On what do airborne microorganisms typically become suspended?", "options": ["Dust particles, water droplets, and aerosols", "Metal fragments only", "Light beams", "Sound waves"], "correct": 0, "exp": "Microorganisms are suspended on dust particles, water droplets, and aerosols."}, {"slide": 20, "q": "Which of these is listed as a source of airborne microorganisms?", "options": ["Ventilation and air-conditioning systems", "Underground water tables", "Sealed storage containers", "Vacuum-packed materials"], "correct": 0, "exp": "Sources listed include humans, soil and dust, water droplets/aerosols, plants, animals/insects, ventilation/AC systems, and manufacturing operations."}]}, {"id": "sec3", "title": "Air & Water Microbial Evaluation Methods", "range": "Slides 21–30", "questions": [{"slide": 21, "q": "Which fungus is listed as a common airborne microorganism?", "options": ["Cladosporium", "Candida albicans", "Saccharomyces cerevisiae", "Enterobacter cloacae"], "correct": 0, "exp": "Airborne fungi listed include Aspergillus niger, Penicillium, and Cladosporium."}, {"slide": 21, "q": "According to this slide, can viruses multiply in air?", "options": ["No, they may be transmitted via respiratory droplets but cannot multiply in air", "Yes, viruses multiply rapidly in air", "Yes, but only in humid air", "No, viruses cannot survive at all in air"], "correct": 0, "exp": "The slide states viruses may be transmitted through respiratory droplets but cannot multiply in air."}, {"slide": 21, "q": "Which bacterium is listed as a common airborne microorganism?", "options": ["Micrococcus luteus", "Pseudomonas aeruginosa", "Burkholderia cepacia", "Enterobacter cloacae"], "correct": 0, "exp": "Airborne bacteria listed include Staphylococcus aureus, Staphylococcus epidermidis, Micrococcus luteus, and Bacillus subtilis."}, {"slide": 22, "q": "Which of these is listed as a factor affecting air microbial load?", "options": ["Seasonal changes", "Product packaging colour", "Staff uniform brand", "Building age alone"], "correct": 0, "exp": "Factors listed include human movement, temperature, humidity, airflow/ventilation, dust concentration, seasonal changes, and cleanliness."}, {"slide": 22, "q": "Which of these is listed as an importance of air microbiology?", "options": ["Reduces hospital-acquired infections", "Increases production cost", "Reduces packaging speed", "Eliminates need for HEPA filters"], "correct": 0, "exp": "Importance of air microbiology includes preventing contamination of sterile products, reducing hospital-acquired infections, and ensuring GMP/cleanroom compliance."}, {"slide": 23, "q": "In the Settle Plate Method, for how long are agar plates typically exposed to air?", "options": ["30–60 minutes", "2–3 minutes", "24 hours", "One week"], "correct": 0, "exp": "Sterile agar plates are exposed to the air for a specified time, usually 30–60 minutes."}, {"slide": 23, "q": "By what mechanism do airborne microorganisms settle onto agar in the Settle Plate Method?", "options": ["They settle by gravity onto the agar surface", "They are pumped in by a vacuum sampler", "They are filtered through a membrane", "They diffuse through the plate lid"], "correct": 0, "exp": "The principle of the settle plate method is that airborne microorganisms settle by gravity onto the exposed agar surface."}, {"slide": 23, "q": "What incubation condition is specified for fungi in the Settle Plate Method?", "options": ["25–28°C for 3–7 days", "35–37°C for 24–48 hours", "4°C for 24 hours", "100°C for 1 hour"], "correct": 0, "exp": "Fungi are incubated at 25–28°C for 3–7 days, while bacteria are incubated at 35–37°C for 24–48 hours."}, {"slide": 24, "q": "Which of these is listed as an advantage of the Settle Plate Method?", "options": ["Inexpensive", "Highly quantitative", "Detects airborne particle size distribution", "Requires no incubation"], "correct": 0, "exp": "Advantages listed for the settle plate method are that it is simple, inexpensive, and easy to perform."}, {"slide": 24, "q": "What is a stated disadvantage of the Settle Plate Method?", "options": ["It detects only settling microorganisms and is less sensitive than active methods", "It destroys the agar plates", "It cannot be used for bacteria", "It requires expensive equipment"], "correct": 0, "exp": "Disadvantages are that it detects only settling microorganisms and is less sensitive than active air sampling methods."}, {"slide": 24, "q": "Which of these is an example of an active air sampler listed on this slide?", "options": ["Centrifugal air sampler", "Settle plate rack", "Membrane bottle", "Litmus strip holder"], "correct": 0, "exp": "Examples of active air samplers listed include the slit-to-agar sampler, centrifugal air sampler, and impaction air sampler."}, {"slide": 25, "q": "In the Filtration Method for air evaluation, what happens to the microorganisms?", "options": ["Air is passed through a sterile membrane filter that traps them", "They are frozen and later thawed", "They are chemically neutralized in transit", "They are counted directly in the airstream"], "correct": 0, "exp": "Air is passed through a sterile membrane filter that traps microorganisms; the filter is then placed on culture medium and incubated."}, {"slide": 25, "q": "Which of these is listed as a source of water on this slide?", "options": ["Groundwater", "Distilled solvent tanks", "Sealed drums only", "Laboratory reagent bottles"], "correct": 0, "exp": "Sources of water listed include rainwater, rivers, lakes, groundwater, municipal water supply, and purified water systems."}, {"slide": 26, "q": "Which of these is listed as a type of pharmaceutical water on this slide?", "options": ["Water for Injection (WFI)", "Rainwater", "River water", "Seawater"], "correct": 0, "exp": "Types of pharmaceutical water listed include potable water, purified water, WFI, Sterile Water for Injection, and Sterile Purified Water."}, {"slide": 26, "q": "Which protozoa are listed as common water microorganisms on this slide?", "options": ["Giardia lamblia and Cryptosporidium parvum", "Aspergillus and Candida albicans", "Pseudomonas aeruginosa and E. coli", "Bacillus subtilis and Micrococcus luteus"], "correct": 0, "exp": "The protozoa listed as common water microorganisms are Giardia lamblia and Cryptosporidium parvum."}, {"slide": 27, "q": "Which of these is listed as a source of water contamination?", "options": ["Sewage", "Filtered air supply", "UV-treated surfaces", "Sealed packaging"], "correct": 0, "exp": "Sources of water contamination listed include sewage, soil, animal waste, human activities, biofilms in pipelines, and poor storage conditions."}, {"slide": 27, "q": "Which of these is listed as an importance of water microbiology?", "options": ["Prevents outbreaks of waterborne diseases", "Increases production downtime", "Reduces regulatory compliance", "Eliminates need for storage tanks"], "correct": 0, "exp": "Importance of water microbiology includes preventing product contamination, ensuring patient safety, and preventing outbreaks of waterborne diseases."}, {"slide": 28, "q": "What does the Standard Plate Count (SPC) method determine?", "options": ["The total number of viable microorganisms in water", "The chemical purity of water", "The pH of water only", "The temperature of water"], "correct": 0, "exp": "SPC determines the total number of viable microorganisms in a water sample."}, {"slide": 28, "q": "How are Standard Plate Count results expressed?", "options": ["Colony Forming Units per millilitre (CFU/mL)", "Parts per million (ppm)", "Milligrams per litre (mg/L)", "Degrees on the pH scale"], "correct": 0, "exp": "Results of the Standard Plate Count are expressed as Colony Forming Units per millilitre (CFU/mL)."}, {"slide": 29, "q": "In the Membrane Filtration Method, what size membrane is used to filter the water sample?", "options": ["0.45 µm", "5 µm", "50 µm", "0.05 mm"], "correct": 0, "exp": "A measured volume of water is filtered through a 0.45 µm membrane in this method."}, {"slide": 29, "q": "What does the Most Probable Number (MPN) Method estimate?", "options": ["The number of coliform bacteria in water", "The total dissolved solids in water", "The turbidity of water", "The temperature stability of water"], "correct": 0, "exp": "MPN is a statistical method used to estimate the number of coliform bacteria in water."}, {"slide": 30, "q": "What does the Presence–Absence Test determine?", "options": ["Whether coliform bacteria are present in a water sample, without estimating the number", "The exact count of coliform bacteria", "The pH level of water", "The endotoxin concentration of water"], "correct": 0, "exp": "The Presence–Absence Test detects whether coliform bacteria are present without estimating their number."}, {"slide": 30, "q": "Which organism is listed as a common indicator organism suggesting faecal contamination?", "options": ["Escherichia coli", "Aspergillus niger", "Candida albicans", "Bacillus subtilis"], "correct": 0, "exp": "Common indicator organisms listed are Escherichia coli, Enterococcus faecalis, and total coliforms."}]}, {"id": "sec4", "title": "Water Quality Parameters & Controlled Environments", "range": "Slides 31–40", "questions": [{"slide": 31, "q": "Which of these is classified as a Microbiological water quality parameter?", "options": ["Total viable count (TVC)", "Turbidity", "Conductivity", "Heavy metals"], "correct": 0, "exp": "Microbiological parameters listed are total viable count, total coliform count, and absence of pathogenic microorganisms."}, {"slide": 31, "q": "Which of these is classified as a Physical water quality parameter?", "options": ["Turbidity", "pH", "Total dissolved solids", "Heavy metals"], "correct": 0, "exp": "Physical parameters listed are colour, turbidity, temperature, and odour."}, {"slide": 32, "q": "Which of these is part of routine Pharmaceutical Water Monitoring, especially for Water for Injection?", "options": ["Endotoxin testing", "Colour matching", "Taste testing", "Packaging inspection"], "correct": 0, "exp": "Routine monitoring includes microbial count, endotoxin testing (especially for WFI), conductivity measurement, and TOC testing."}, {"slide": 32, "q": "According to the Air vs Water comparison table, does air support microbial growth?", "options": ["No", "Yes", "Only in winter", "Only near equipment"], "correct": 0, "exp": "The comparison table states air does NOT support microbial growth, while water does."}, {"slide": 32, "q": "According to the comparison table, what is the main concern associated with water?", "options": ["Waterborne contamination", "Airborne contamination", "Noise pollution", "Static electricity"], "correct": 0, "exp": "The table lists 'Waterborne contamination' as the main concern for water, versus 'Airborne contamination' for air."}, {"slide": 33, "q": "Which of these is listed as an importance of evaluating microbial content of air and water?", "options": ["Detects contamination early", "Increases manufacturing costs", "Reduces the need for GMP", "Eliminates the need for sanitation"], "correct": 0, "exp": "Importance listed includes ensuring microbiological quality of products, preventing contamination, protecting consumers, and detecting contamination early."}, {"slide": 33, "q": "Per the Summary, what role does air mainly play regarding microorganisms, compared to water?", "options": ["Air mainly acts as a carrier, while water can support microbial survival and growth", "Air supports growth while water only carries organisms", "Both air and water are inert and carry no organisms", "Water always destroys microorganisms while air preserves them"], "correct": 0, "exp": "The summary states air mainly acts as a carrier of microorganisms, whereas water can support microbial survival and growth."}, {"slide": 34, "q": "What is a controlled environment, as introduced on this slide?", "options": ["An area where conditions like microbial contamination, particles, temperature, humidity, and pressure are regulated within specified limits", "An area with no monitoring requirements", "An area used only for storage", "An outdoor manufacturing yard"], "correct": 0, "exp": "A controlled environment regulates microbial contamination, airborne particles, temperature, humidity, and pressure within specified limits."}, {"slide": 34, "q": "What is described as the most common controlled environment?", "options": ["The cleanroom", "The warehouse", "The loading dock", "The staff cafeteria"], "correct": 0, "exp": "The slide states the most common controlled environment is the cleanroom."}, {"slide": 35, "q": "Which of these is listed as an objective of a controlled environment?", "options": ["Protect sterile products", "Increase airborne particulate levels", "Reduce personnel training", "Bypass GMP requirements"], "correct": 0, "exp": "Objectives listed include preventing microbial contamination, reducing airborne particulate contamination, protecting sterile products, and complying with GMP."}, {"slide": 36, "q": "Which of these is listed as a personnel-related source of contamination in controlled environments?", "options": ["Respiratory droplets", "Lubricants", "Product residues", "Packaging materials"], "correct": 0, "exp": "Personnel sources listed include skin flakes, hair, respiratory droplets, and clothing fibres."}, {"slide": 36, "q": "Which of these is listed as an equipment-related source of contamination?", "options": ["Poorly cleaned machinery", "Skin flakes", "Aerosols", "Microbial spores"], "correct": 0, "exp": "Equipment sources listed include poorly cleaned machinery, lubricants, and product residues."}, {"slide": 37, "q": "Which of these is listed under 'Raw Materials' as a contamination source in controlled environments?", "options": ["Packaging materials", "Floors", "Compressed air", "Steam"], "correct": 0, "exp": "Raw material sources listed are natural contaminants and packaging materials."}, {"slide": 37, "q": "Which of these is listed under 'Utilities' as a contamination source?", "options": ["Compressed air and steam", "Floors and walls", "Skin flakes and hair", "Lubricants"], "correct": 0, "exp": "Utilities sources listed include water systems, compressed air, and steam."}, {"slide": 38, "q": "How is environmental monitoring defined on this slide?", "options": ["The routine assessment of microbiological and physical conditions within a controlled environment", "A one-time inspection at facility opening", "A financial audit of production costs", "A survey of employee satisfaction"], "correct": 0, "exp": "Environmental monitoring is defined as the routine assessment of microbiological and physical conditions to ensure compliance with established standards."}, {"slide": 38, "q": "Which of these is listed as an objective of environmental monitoring in a controlled environment?", "options": ["Confirm proper functioning of cleanrooms", "Increase batch size", "Reduce documentation", "Eliminate personnel training"], "correct": 0, "exp": "Objectives include detecting contamination, monitoring trends, verifying cleaning/disinfection effectiveness, and confirming cleanroom function."}, {"slide": 39, "q": "In Passive Air Sampling (Settle Plates) as described here, how do microorganisms reach the agar?", "options": ["They settle onto the agar by gravity", "They are drawn in by a pump", "They are sprayed onto the plate", "They are injected with a syringe"], "correct": 0, "exp": "In passive air sampling, agar plates are exposed for a specified time and microorganisms settle onto the agar by gravity."}, {"slide": 39, "q": "What is listed as a limitation of Passive Air Sampling (Settle Plates)?", "options": ["It only detects settling microorganisms", "It is too expensive to use", "It requires electricity", "It cannot detect bacteria"], "correct": 0, "exp": "The stated limitation is that it only detects settling microorganisms."}, {"slide": 40, "q": "How are Active Air Sampling results expressed, according to this slide?", "options": ["CFU/m³ (Colony Forming Units per cubic metre)", "CFU/mL", "Percentage saturation", "Parts per billion"], "correct": 0, "exp": "Active air sampling results are expressed as CFU/m³ (Colony Forming Units per cubic metre)."}, {"slide": 40, "q": "Which method is listed for Surface Monitoring?", "options": ["Contact (RODAC) plates", "Settle plates", "Finger dab plates", "Active air samplers"], "correct": 0, "exp": "Surface monitoring methods listed are contact (RODAC) plates and swab sampling."}]}, {"id": "sec5", "title": "Monitoring Methods & Engineering Controls", "range": "Slides 41–50", "questions": [{"slide": 41, "q": "Which of these is listed as a Personnel Monitoring method?", "options": ["Finger dab (fingerprint) plates", "Contact (RODAC) plates", "Settle plates", "Membrane filtration"], "correct": 0, "exp": "Personnel monitoring methods listed include finger dab plates, glove print testing, and gown sampling."}, {"slide": 41, "q": "What does Water Monitoring test for, particularly regarding pharmaceutical-grade water?", "options": ["Endotoxins", "Colour intensity", "Packaging integrity", "Static electricity"], "correct": 0, "exp": "Water monitoring includes testing for total microbial count, absence of objectionable microorganisms, and endotoxins for pharmaceutical-grade water."}, {"slide": 42, "q": "Which particle sizes are commonly monitored in Particle Monitoring, per this slide?", "options": ["0.5 µm and 5.0 µm", "1 mm and 10 mm", "50 µm and 100 µm", "0.01 µm and 0.02 µm"], "correct": 0, "exp": "The particle sizes commonly monitored listed are 0.5 µm and 5.0 µm, using electronic particle counters."}, {"slide": 42, "q": "Which of these is listed under Personnel Control for the industrial environment?", "options": ["Restricted access", "Increased ventilation speed", "Larger equipment size", "Extended shift lengths"], "correct": 0, "exp": "Personnel control measures listed include proper training, good personal hygiene, restricted access, correct gowning, and minimal movement in cleanrooms."}, {"slide": 43, "q": "Which of these is listed as a common disinfectant used in Cleaning and Disinfection?", "options": ["Sodium hypochlorite", "Citric acid juice", "Plain tap water", "Vegetable oil"], "correct": 0, "exp": "Common disinfectants listed include 70% ethanol, isopropyl alcohol, hydrogen peroxide, sodium hypochlorite, and quaternary ammonium compounds."}, {"slide": 43, "q": "What does the HVAC system control, according to this slide?", "options": ["Temperature, humidity, air filtration, and air pressure", "Only lighting levels", "Only staff scheduling", "Only noise levels"], "correct": 0, "exp": "The Heating, Ventilation, and Air Conditioning (HVAC) system controls temperature, humidity, air filtration, and air pressure."}, {"slide": 44, "q": "What percentage of particles ≥0.3 µm do HEPA filters remove, according to the slide?", "options": ["At least 99.97%", "At least 50%", "Exactly 75%", "At least 25%"], "correct": 0, "exp": "HEPA filters remove at least 99.97% of particles ≥0.3 µm."}, {"slide": 44, "q": "What is Positive Pressure used for, according to this slide?", "options": ["Sterile pharmaceutical production, where air flows from cleaner to less clean areas", "Handling hazardous microorganisms", "Reducing humidity only", "Increasing dust levels intentionally"], "correct": 0, "exp": "Positive pressure is used in sterile pharmaceutical production; air flows from cleaner to less clean areas."}, {"slide": 44, "q": "What is Negative Pressure used for, according to this slide?", "options": ["Handling hazardous microorganisms and toxic materials", "Sterile pharmaceutical production", "Reducing airflow entirely", "Cooling equipment surfaces"], "correct": 0, "exp": "Negative pressure, where air flows into the room, is used for handling hazardous microorganisms and toxic materials."}, {"slide": 45, "q": "What temperature range do typical pharmaceutical cleanrooms maintain, according to this slide?", "options": ["18–22°C", "0–5°C", "30–35°C", "10–15°C"], "correct": 0, "exp": "Typical pharmaceutical cleanrooms maintain temperatures between 18–22°C, depending on the manufacturing process."}, {"slide": 45, "q": "What relative humidity range is typical, according to this slide?", "options": ["40–60%", "5–10%", "80–100%", "0–10%"], "correct": 0, "exp": "Typical relative humidity ranges from 40–60%, depending on process requirements."}, {"slide": 46, "q": "How is a cleanroom defined on this slide?", "options": ["A specially designed controlled environment where airborne particles and microorganisms are maintained within specified limits", "A room used exclusively for storage of finished goods", "Any room cleaned daily by staff", "A room with no air filtration"], "correct": 0, "exp": "A cleanroom is defined as a controlled environment maintaining airborne particles and microorganisms within specified limits via air filtration, airflow, temperature, humidity, and personnel activity control."}, {"slide": 46, "q": "Which of these is listed as a feature of a cleanroom?", "options": ["Smooth, non-shedding surfaces", "Carpeted flooring", "Open windows for ventilation", "Unrestricted public access"], "correct": 0, "exp": "Cleanroom features listed include HEPA-filtered air, smooth non-shedding surfaces, controlled temperature/humidity, pressure differentials, and controlled access."}, {"slide": 47, "q": "Cleanroom classification on this slide is based on which standard?", "options": ["ISO 14644-1", "ISO 9001", "WHO GMP Guidelines", "USP Chapter 797 only"], "correct": 0, "exp": "The slide states cleanrooms are classified according to ISO 14644-1."}, {"slide": 47, "q": "According to this slide's table, which ISO Class covers critical aseptic filling zones?", "options": ["ISO 5", "ISO 6", "ISO 7", "ISO 8"], "correct": 0, "exp": "The table lists ISO 5 as covering critical aseptic filling zones."}, {"slide": 47, "q": "According to this slide's table, which ISO Class covers packaging and support areas?", "options": ["ISO 8", "ISO 5", "ISO 6", "ISO 7"], "correct": 0, "exp": "The table lists ISO 8 as covering packaging and support areas."}, {"slide": 48, "q": "Which of these is listed under Facility Design for cleanroom provision?", "options": ["Rounded wall-floor junctions (coving)", "Sharp right-angle corners", "Carpeted floors", "Exposed ceiling beams"], "correct": 0, "exp": "Facility design provisions listed include smooth non-porous walls, seamless flooring, coving, easy-to-clean ceilings, and minimal ledges/joints."}, {"slide": 48, "q": "Which of these is listed as part of the Air Handling System provision?", "options": ["HEPA filters and pressure control", "Manual fans only", "Open-window ventilation", "Uncontrolled airflow"], "correct": 0, "exp": "The Air Handling System provisions listed include HEPA filters, controlled airflow, pressure control, and temperature/humidity regulation."}, {"slide": 49, "q": "How do personnel typically enter a cleanroom, according to this slide?", "options": ["Through changing rooms, airlocks, and gowning rooms", "Directly through the main production door", "Through the loading dock", "Through the staff cafeteria"], "correct": 0, "exp": "Personnel enter through changing rooms, airlocks, and gowning rooms."}, {"slide": 49, "q": "How do materials pass into the cleanroom to minimize contamination?", "options": ["Transfer hatches or pass boxes", "Open doorways", "Standard mail delivery", "Direct hand-carry through personnel entry"], "correct": 0, "exp": "Materials pass through transfer hatches or pass boxes to minimize contamination."}, {"slide": 50, "q": "Which of these is listed as part of the Cleaning Programme for a cleanroom?", "options": ["Cleaning validation", "Random inspections only", "Annual cleaning only", "Outsourced cleaning with no records"], "correct": 0, "exp": "The Cleaning Programme includes daily cleaning, scheduled disinfection, periodic deep cleaning, and cleaning validation."}, {"slide": 50, "q": "Which of these is included in the Environmental Monitoring Programme for a cleanroom?", "options": ["Pressure differentials", "Employee payroll data", "Marketing metrics", "Customer feedback"], "correct": 0, "exp": "The Environmental Monitoring Programme includes air/surface microbial counts, personnel monitoring, particle counts, temperature, humidity, and pressure differentials."}]}, {"id": "sec6", "title": "Cleanroom Maintenance, Laminar Flow & Water Production", "range": "Slides 51–60", "questions": [{"slide": 51, "q": "Which of these is listed under routine cleanroom Maintenance?", "options": ["HEPA filter integrity testing", "Marketing review", "Payroll processing", "Customer surveys"], "correct": 0, "exp": "Maintenance activities listed include HVAC servicing, HEPA filter integrity testing, equipment calibration, preventive maintenance, and requalification."}, {"slide": 51, "q": "Which of these is a key GMP requirement for controlled environments?", "options": ["Corrective and preventive actions (CAPA)", "Unlimited personnel access", "Undocumented cleaning", "Ad hoc change management"], "correct": 0, "exp": "GMP requirements listed include validated cleaning procedures, personnel training, documentation, monitoring records, equipment qualification, change control, and CAPA."}, {"slide": 52, "q": "Which of these is listed as an importance of controlled environments?", "options": ["Reduces product recalls and batch failures", "Increases contamination risk", "Reduces regulatory compliance", "Eliminates need for monitoring"], "correct": 0, "exp": "Importance listed includes ensuring sterile/high-quality products, preventing contamination, protecting consumers, and reducing recalls and batch failures."}, {"slide": 53, "q": "What is a Laminar Flow Workbench (LFW) designed to provide?", "options": ["A continuous flow of highly filtered air to create a clean working environment", "A sealed vacuum chamber with no airflow", "A high-temperature sterilization chamber", "A device for measuring water turbidity"], "correct": 0, "exp": "An LFW is a specially designed workstation that provides a continuous flow of highly filtered air to create a clean working environment."}, {"slide": 53, "q": "What percentage and particle size does the HEPA filter in a Laminar Flow Workbench remove, per this slide?", "options": ["At least 99.97% of particles ≥0.3 μm", "At least 50% of particles ≥1 μm", "At least 90% of particles ≥5 μm", "At least 99.97% of particles ≥10 μm"], "correct": 0, "exp": "The HEPA filter removes at least 99.97% of particles ≥0.3 μm, protecting products from contamination."}, {"slide": 53, "q": "In the principle of laminar airflow described here, what happens after air passes through the HEPA filter?", "options": ["Filtered air flows uniformly in one direction across the work surface", "Air is recirculated back outside the building", "Air is heated to sterilize the surface", "Air is mixed turbulently across the cabinet"], "correct": 0, "exp": "Filtered air flows uniformly in one direction (laminar flow) across the work surface, sweeping away airborne contaminants."}, {"slide": 54, "q": "In a Horizontal Laminar Flow Workbench, which direction does HEPA-filtered air flow?", "options": ["From the back of the cabinet towards the operator", "From the top of the cabinet downward", "From the front towards the back", "In a circular pattern"], "correct": 0, "exp": "In a Horizontal LFW, HEPA-filtered air flows horizontally from the back of the cabinet towards the operator; it protects the product but not the operator."}, {"slide": 54, "q": "Which type of Laminar Flow Workbench is commonly used in pharmaceutical manufacturing because it reduces contamination risk from the operator?", "options": ["Vertical Laminar Flow Workbench", "Horizontal Laminar Flow Workbench", "Biological safety cabinet class I", "Open-bench workstation"], "correct": 0, "exp": "The Vertical LFW flows air from the top downward, reducing contamination risk from the operator, and is commonly used in pharmaceutical manufacturing."}, {"slide": 55, "q": "Which of these is listed as a component of a Laminar Flow Workbench?", "options": ["UV lamp for cabinet decontamination", "Water reservoir", "Barcode scanner", "Refrigeration unit"], "correct": 0, "exp": "Components listed include HEPA filter, pre-filter, blower/fan, stainless steel work surface, lighting, UV lamp, and front glass shield."}, {"slide": 55, "q": "Which of these is listed as an application of a Laminar Flow Workbench?", "options": ["Sterility testing", "Warehouse inventory counting", "Vehicle maintenance", "Employee onboarding"], "correct": 0, "exp": "Applications listed include preparation of sterile pharmaceutical products, microbiological culture work, media preparation, sterility testing, aseptic dispensing, and tissue culture work."}, {"slide": 56, "q": "What is a stated limitation of a Laminar Flow Workbench?", "options": ["It does not protect the operator from hazardous biological agents", "It cannot filter particles below 10 µm", "It requires no maintenance", "It cannot be used for sterile product preparation"], "correct": 0, "exp": "Limitations listed include that it does not protect the operator from hazardous biological agents or toxic chemicals, and requires regular maintenance."}, {"slide": 56, "q": "Which of these is listed as part of routine Laminar Flow Workbench maintenance?", "options": ["Airflow velocity checks", "Replacing the work surface weekly", "Disabling the UV lamp permanently", "Removing the HEPA filter entirely"], "correct": 0, "exp": "Maintenance listed includes routine cleaning/disinfection, HEPA filter integrity testing, airflow velocity checks, periodic certification, and filter replacement."}, {"slide": 57, "q": "Which of these is listed as a use of water in pharmaceutical production?", "options": ["Preparing laboratory reagents", "Powering machinery engines", "Insulating electrical wiring", "Printing product labels"], "correct": 0, "exp": "Listed uses of water include manufacturing medicines, cleaning equipment, preparing laboratory reagents, sterile product preparation, and quality control testing."}, {"slide": 57, "q": "Which two water types appear in this slide's expanded list of pharmaceutical water types but not in the shorter list on slide 26?", "options": ["Sterile Water for Irrigation and Sterile Water for Inhalation", "Potable Water and Purified Water", "Water for Injection and Sterile Purified Water", "Rainwater and Groundwater"], "correct": 0, "exp": "This slide's list adds Sterile Water for Irrigation and Sterile Water for Inhalation to the types of pharmaceutical water."}, {"slide": 58, "q": "What does the Filtration method of purified water production remove?", "options": ["Suspended particles", "Dissolved ions", "Chlorine specifically", "Pyrogens only"], "correct": 0, "exp": "Filtration removes suspended particles using filters, as the first listed purification method."}, {"slide": 58, "q": "What does Activated Carbon Filtration remove, according to this slide?", "options": ["Chlorine, organic compounds, taste and odour", "Calcium and magnesium ions", "Dissolved salts", "Endotoxins"], "correct": 0, "exp": "Activated carbon filtration removes chlorine, organic compounds, and taste and odour."}, {"slide": 58, "q": "What does Water Softening remove?", "options": ["Calcium and magnesium ions responsible for hardness", "Chlorine and organic compounds", "Dissolved gases", "Bacteria and viruses"], "correct": 0, "exp": "Water softening removes calcium and magnesium ions responsible for hardness."}, {"slide": 59, "q": "What does Reverse Osmosis (RO) use to remove dissolved salts, microorganisms, and organic contaminants?", "options": ["A semi-permeable membrane", "An ion-exchange resin", "Ultraviolet light", "A carbon block"], "correct": 0, "exp": "Reverse Osmosis uses a semi-permeable membrane to remove dissolved salts, microorganisms, organic contaminants, and pyrogens to some extent."}, {"slide": 59, "q": "What does Distillation produce highly purified water through?", "options": ["Evaporation and condensation", "Ion exchange resins", "Ultraviolet radiation", "Reverse osmosis membranes"], "correct": 0, "exp": "Distillation produces highly purified water by evaporation and condensation."}, {"slide": 60, "q": "What does UV Treatment control in water distribution systems, according to this slide?", "options": ["Microbial growth", "Dissolved mineral content", "Water pressure", "Water temperature"], "correct": 0, "exp": "UV treatment controls microbial growth in water distribution systems."}, {"slide": 60, "q": "Water for Injection (WFI) must be free from what, per this slide's characteristics?", "options": ["Pyrogens (endotoxins)", "Dissolved oxygen", "Colour", "Taste"], "correct": 0, "exp": "WFI is characterized as highly purified and free from pyrogens (endotoxins), for use in parenteral products."}, {"slide": 60, "q": "What material is specified for storage tanks of purified and processed waters?", "options": ["Stainless steel (typically grade 316L)", "Plastic (PVC)", "Galvanized iron", "Aluminum"], "correct": 0, "exp": "Storage requirements specify stainless steel storage tanks, typically grade 316L, with closed systems and continuous circulation."}]}, {"id": "sec7", "title": "Water Systems, Quality Control & Packaged Water", "range": "Slides 61–70", "questions": [{"slide": 61, "q": "Which of these is listed as a common issue in water systems?", "options": ["Biofilm formation", "Excess oxygenation", "Over-filtration", "Static electricity buildup"], "correct": 0, "exp": "Common issues listed include biofilm formation, endotoxin production, microbial contamination, pipe corrosion, and stagnant water."}, {"slide": 61, "q": "Which waterborne microorganism, distinct from earlier slides, is listed here as a common water system contaminant?", "options": ["Ralstonia pickettii", "Staphylococcus aureus", "Bacillus subtilis", "Candida albicans"], "correct": 0, "exp": "This slide lists Pseudomonas aeruginosa, Burkholderia cepacia, and Ralstonia pickettii as common waterborne microorganisms."}, {"slide": 62, "q": "Which of these is listed as a Physical Test for pharmaceutical water QC?", "options": ["Appearance", "pH", "Conductivity", "Total Organic Carbon"], "correct": 0, "exp": "Physical tests listed are colour, odour, appearance, and temperature."}, {"slide": 62, "q": "Which of these is listed as a Chemical Test for pharmaceutical water QC?", "options": ["Total Organic Carbon (TOC)", "Appearance", "Colour", "Odour"], "correct": 0, "exp": "Chemical tests listed include pH, conductivity, TOC, hardness, chloride, sulphate, nitrate, and heavy metals."}, {"slide": 63, "q": "How are Microbiological Test results for pharmaceutical water expressed?", "options": ["CFU/mL", "mg/L", "µS/cm", "pH units"], "correct": 0, "exp": "Microbiological test results, using methods like membrane filtration and plate count, are expressed as CFU/mL."}, {"slide": 63, "q": "Endotoxin testing is particularly required for which type of pharmaceutical water?", "options": ["Water for Injection (WFI)", "Potable water", "Bulk drinking water", "Packaged drinking water"], "correct": 0, "exp": "Endotoxin testing is required particularly for Water for Injection."}, {"slide": 63, "q": "Which of these is listed as an endotoxin testing method?", "options": ["Limulus Amebocyte Lysate (LAL) test", "Gram staining", "Membrane filtration", "Standard plate count"], "correct": 0, "exp": "Endotoxin testing methods listed include the LAL test and Recombinant Factor C (where accepted by applicable standards)."}, {"slide": 64, "q": "Which of these is included in Routine Monitoring of pharmaceutical water?", "options": ["Flow rate", "Product colour matching", "Packaging label accuracy", "Employee attendance"], "correct": 0, "exp": "Routine monitoring includes conductivity, TOC, microbial counts, endotoxins, temperature, flow rate, and pressure."}, {"slide": 64, "q": "How is Packaged Purified Water defined on this slide?", "options": ["Water that has undergone appropriate purification and been packaged hygienically in sealed containers for drinking or pharmaceutical use", "Any water sold in a store", "Water used only for cleaning equipment", "Untreated municipal tap water"], "correct": 0, "exp": "Packaged purified water is defined as water that has undergone appropriate purification, packaged hygienically in sealed containers, intended for drinking or pharmaceutical use."}, {"slide": 65, "q": "Which of these is a correctly ordered early step in the Production Process of packaged purified water?", "options": ["Raw water collection, followed by pre-treatment", "Sealing, followed by raw water collection", "Labelling, followed by filtration", "Storage, followed by pre-treatment"], "correct": 0, "exp": "The production process begins with raw water collection, then pre-treatment, filtration, purification (e.g. RO), UV treatment/ozonation, filling, sealing, labelling, then storage and distribution."}, {"slide": 65, "q": "Which of these is a stated Physical Quality Requirement for packaged purified water?", "options": ["Free from suspended particles", "High turbidity", "Strong artificial odour", "Visible sediment"], "correct": 0, "exp": "Physical requirements listed include being clear and colourless, having no objectionable odour or taste, and being free from suspended particles."}, {"slide": 66, "q": "Which of these is a stated Microbiological Quality Requirement for packaged purified water?", "options": ["Absence of Escherichia coli", "High total viable count", "Presence of coliform bacteria", "Presence of Salmonella"], "correct": 0, "exp": "Microbiological requirements include very low total viable count and absence of coliform bacteria, E. coli, Salmonella, and Vibrio cholerae."}, {"slide": 66, "q": "What stock rotation principle is recommended for storing packaged purified water?", "options": ["First-In, First-Out (FIFO)", "Last-In, First-Out (LIFO)", "Random rotation", "No rotation needed"], "correct": 0, "exp": "Storage guidance recommends following stock rotation using the First-In, First-Out (FIFO) principle."}, {"slide": 67, "q": "Which of these pharmacopoeial standards is mentioned as a regulatory requirement manufacturers should comply with?", "options": ["United States Pharmacopeia (USP)", "ISO 9001", "Codex Alimentarius only", "OSHA 1910 only"], "correct": 0, "exp": "Manufacturers should comply with applicable pharmacopoeial standards such as the British Pharmacopoeia (BP), USP, or European Pharmacopoeia (Ph. Eur.)."}, {"slide": 67, "q": "According to the Summary, what does a Laminar Flow Workbench provide?", "options": ["HEPA-filtered unidirectional airflow to create an aseptic workspace", "A vacuum-sealed sterile chamber", "A source of Water for Injection", "A method for endotoxin testing"], "correct": 0, "exp": "The summary states an LFW provides HEPA-filtered unidirectional airflow to create an aseptic workspace, protecting sterile products from contamination."}, {"slide": 68, "q": "How are pharmaceutical waters defined on this slide?", "options": ["Water grades produced and controlled to meet specific quality standards for pharmaceutical manufacturing, lab analysis, and cleaning", "Any water used in a factory setting", "Water sourced exclusively from boreholes", "Water certified only for drinking"], "correct": 0, "exp": "Pharmaceutical waters are defined as water grades produced and controlled to meet specific quality standards for pharmaceutical manufacturing, laboratory analysis, and cleaning processes."}, {"slide": 68, "q": "Is potable water suitable for preparing sterile pharmaceutical products, according to this slide?", "options": ["No, it is not suitable", "Yes, it is always suitable", "Only if boiled first", "Only for injectable products"], "correct": 0, "exp": "The slide explicitly states potable water is not suitable for preparing sterile pharmaceutical products."}, {"slide": 69, "q": "Which of these is a stated property of potable water?", "options": ["Clear, colourless, odourless, and palatable", "Sterile and pyrogen-free", "Extremely low endotoxin level", "Free of all dissolved minerals"], "correct": 0, "exp": "Potable water properties listed are clear, colourless, odourless, palatable, free from harmful microorganisms/toxic chemicals, with acceptable dissolved minerals."}, {"slide": 69, "q": "Which of these is listed as a treatment method used to produce Purified Water (PW) from potable water?", "options": ["Electrodeionization (EDI)", "Chlorination only", "Boiling only", "Settling in open tanks"], "correct": 0, "exp": "Purified Water production methods listed include reverse osmosis, ion exchange, distillation, ultrafiltration, and electrodeionization (EDI)."}, {"slide": 70, "q": "Which of these is a listed use of Purified Water (PW)?", "options": ["Preparation of oral dosage forms", "Injectable medicine manufacturing", "Sterile ophthalmic products", "Final rinsing of sterile equipment only"], "correct": 0, "exp": "Uses of Purified Water listed include preparation of oral dosage forms, manufacturing topical products, cleaning equipment, and laboratory reagents."}, {"slide": 70, "q": "Is Purified Water required to be sterile, according to this slide?", "options": ["Not required to be sterile unless specifically prepared", "Always required to be sterile", "Only sterile in summer months", "Sterile only for oral use"], "correct": 0, "exp": "The slide states PW is not required to be sterile unless specifically prepared."}, {"slide": 70, "q": "How is Water for Injection (WFI) produced, according to this slide?", "options": ["Distillation or membrane-based purification systems approved by pharmacopoeias", "Simple filtration through cloth", "Boiling in open containers", "Settling in storage tanks"], "correct": 0, "exp": "WFI production methods listed are distillation and membrane-based purification systems approved by pharmacopoeias."}]}, {"id": "sec8", "title": "Pharmaceutical Water Grades & Drinking Water Standards", "range": "Slides 71–80", "questions": [{"slide": 71, "q": "Which of these is a listed use of Water for Injection (WFI)?", "options": ["Injectable medicines", "Cleaning of factory floors", "Employee drinking water", "Irrigation of plants"], "correct": 0, "exp": "Uses of WFI listed include injectable medicines, sterile ophthalmic products, and final rinsing of equipment used for sterile manufacturing."}, {"slide": 71, "q": "Which of these is a stated property of WFI?", "options": ["Extremely low endotoxin level", "High turbidity", "Visible particulates", "High dissolved mineral content"], "correct": 0, "exp": "WFI properties listed include extremely low endotoxin level, very low microbial contamination, and chemical purity."}, {"slide": 71, "q": "How is Sterile Water for Injection (SWFI) described on this slide?", "options": ["Water for Injection that has been sterilized and packaged in sterile containers", "Untreated potable water in sealed bottles", "Purified water with added minerals", "Water used only for cleaning glassware"], "correct": 0, "exp": "SWFI is described as Water for Injection that has been sterilized and packaged in sterile containers."}, {"slide": 72, "q": "Which of these is a stated property of Sterile Water for Injection (SWFI)?", "options": ["Pyrogen-free", "High endotoxin tolerance", "Non-sterile packaging", "Unregulated storage"], "correct": 0, "exp": "SWFI properties listed are sterile, pyrogen-free, and packaged in single-dose or multiple-dose containers."}, {"slide": 72, "q": "When is Highly Purified Water typically used, according to this slide?", "options": ["Where WFI quality is needed but injection-grade water is unnecessary", "Only for drinking water production", "Only for industrial cooling systems", "Only for cleaning outdoor equipment"], "correct": 0, "exp": "Highly Purified Water is used mainly where Water for Injection quality is needed but injection-grade water is unnecessary."}, {"slide": 73, "q": "Which of these is a stated Physical Property an ideal pharmaceutical water should possess?", "options": ["Clear and colourless", "High turbidity", "Strong odour", "Visible sediment"], "correct": 0, "exp": "Physical properties listed include being clear and colourless, odourless, tasteless where applicable, and free from suspended particles."}, {"slide": 73, "q": "Which of these is a stated Chemical Property an ideal pharmaceutical water should possess?", "options": ["Neutral or near-neutral pH", "High total dissolved solids", "High conductivity", "Presence of heavy metals"], "correct": 0, "exp": "Chemical properties listed include low conductivity, low TDS, neutral or near-neutral pH, and freedom from heavy metals."}, {"slide": 74, "q": "Which of these is a stated Microbiological Property of pharmaceutical water?", "options": ["Very low microbial count", "High microbial count acceptable", "No monitoring required", "Presence of pathogens allowed"], "correct": 0, "exp": "Microbiological properties listed include very low microbial count, freedom from pathogenic microorganisms, and low endotoxin level (especially for WFI)."}, {"slide": 74, "q": "Which of these is listed among the Quality Control Chemical Tests for pharmaceutical water on this slide?", "options": ["Conductivity", "Colour", "Appearance", "Temperature"], "correct": 0, "exp": "Chemical tests listed on this slide include conductivity, pH, and Total Organic Carbon (TOC)."}, {"slide": 75, "q": "Which of these is listed among additional Chemical Tests for pharmaceutical water?", "options": ["Nitrate test", "Endotoxin test", "Total viable count", "Coliform testing"], "correct": 0, "exp": "Additional chemical tests listed include nitrate test, heavy metals, chloride, sulphate, and hardness."}, {"slide": 75, "q": "Which of these is listed as a Microbiological Test for pharmaceutical water on this slide?", "options": ["Total viable microbial count (TVMC)", "Turbidity", "Conductivity", "pH"], "correct": 0, "exp": "Microbiological tests listed include Total viable microbial count (TVMC), coliform testing, endotoxin testing for WFI, and identification of objectionable organisms."}, {"slide": 76, "q": "Which of these is listed as a feature of the Distribution System for pharmaceutical water?", "options": ["Dead-leg-free pipework", "Open-air channels", "Single-use disposable piping", "Uncontrolled flow direction"], "correct": 0, "exp": "Distribution system features listed include continuous recirculation, dead-leg-free pipework, routine monitoring, and regular maintenance/validation."}, {"slide": 76, "q": "How is Packaged Drinking Water defined on this slide?", "options": ["Potable water processed, packaged, and sealed for human consumption, regulated for safety and public health compliance", "Any bottled liquid sold commercially", "Water used exclusively in pharmaceutical manufacturing", "Untreated water straight from a borehole"], "correct": 0, "exp": "Packaged drinking water is defined as potable water processed, packaged, and sealed for human consumption, regulated to ensure safety and compliance with public health standards."}, {"slide": 77, "q": "Which of these is listed as a source of packaged drinking water?", "options": ["Boreholes", "Rainfall harvesting only", "Industrial wastewater", "Seawater desalination only"], "correct": 0, "exp": "Sources listed include boreholes, springs, municipal water supplies, and wells (after adequate treatment)."}, {"slide": 77, "q": "Which of these is listed as a treatment method for packaged drinking water?", "options": ["Ozonation", "Pasteurization", "Freeze-drying", "Vacuum sealing"], "correct": 0, "exp": "Treatment methods listed include filtration, activated carbon treatment, reverse osmosis, UV disinfection, ozonation, and chlorination where appropriate."}, {"slide": 78, "q": "What is the typical safe pH range stated for packaged drinking water?", "options": ["6.5–8.5", "2.0–4.0", "9.0–11.0", "0–2.0"], "correct": 0, "exp": "The slide states a safe pH range of typically 6.5–8.5 for packaged drinking water."}, {"slide": 78, "q": "Which of these is listed as a Physical QC Test for packaged drinking water?", "options": ["Turbidity", "pH", "Nitrate", "Fluoride"], "correct": 0, "exp": "Physical QC tests listed for packaged drinking water are colour, turbidity, taste, and odour."}, {"slide": 79, "q": "Which of these is listed as a Chemical QC Test for packaged drinking water?", "options": ["Fluoride", "Coliform count", "Total bacterial count", "Escherichia coli detection"], "correct": 0, "exp": "Chemical tests listed include pH, total dissolved solids, nitrate, fluoride, heavy metals, and chloride."}, {"slide": 79, "q": "For Microbiological QC testing of packaged drinking water, what result is expected for Escherichia coli?", "options": ["It should be absent", "A low count is acceptable", "A high count is acceptable", "It is not tested"], "correct": 0, "exp": "Microbiological tests specify that Escherichia coli detection should be absent."}, {"slide": 80, "q": "How is Bulk Drinking Water defined on this slide?", "options": ["Potable water stored or transported in large quantities before packaging or distribution", "Water sold exclusively in small bottles", "Water used only for irrigation", "Wastewater intended for treatment"], "correct": 0, "exp": "Bulk drinking water is defined as potable water stored or transported in large quantities before packaging or distribution."}, {"slide": 80, "q": "Which of these is listed as an example of Bulk Drinking Water storage/transport?", "options": ["Water tankers", "Individual sachets", "Single-serve bottles", "Vacuum flasks"], "correct": 0, "exp": "Examples listed include municipal reservoirs, water tankers, industrial storage tanks, and community storage systems."}]}, {"id": "sec9", "title": "Bulk & Drinking Water Standards", "range": "Slides 81–83", "questions": [{"slide": 81, "q": "Which of these is a stated property of Bulk Drinking Water?", "options": ["Meets potable water standards", "High turbidity is acceptable", "Contains harmful microorganisms", "No disinfectant residual needed"], "correct": 0, "exp": "Properties listed include meeting potable water standards, being safe for consumption, and having low turbidity."}, {"slide": 81, "q": "Which of these is listed as a Storage Requirement for Bulk Drinking Water?", "options": ["Covered storage tanks", "Open-air uncovered tanks", "No cleaning schedule", "Unmonitored storage"], "correct": 0, "exp": "Storage requirements listed include covered storage tanks, regular cleaning and disinfection, and continuous monitoring of water quality."}, {"slide": 82, "q": "According to the comparison table, what is the stated purpose of Pharmaceutical Water?", "options": ["Pharmaceutical manufacturing", "Human consumption only", "Industrial cooling only", "Agricultural irrigation"], "correct": 0, "exp": "The table lists 'Pharmaceutical manufacturing' as the purpose of pharmaceutical water, versus 'Human consumption' for drinking water."}, {"slide": 82, "q": "According to the comparison table, which type of water requires endotoxin control (particularly for WFI)?", "options": ["Pharmaceutical Water", "Drinking Water", "Neither requires endotoxin control", "Both require identical endotoxin control"], "correct": 0, "exp": "The table states endotoxin control is required for WFI under pharmaceutical water, and not required for drinking water."}, {"slide": 82, "q": "According to the comparison table, how do microbial limits compare between pharmaceutical water and drinking water?", "options": ["Pharmaceutical water has very stringent limits; drinking water has less stringent limits", "Both have identical microbial limits", "Drinking water has stricter limits than pharmaceutical water", "Neither has defined microbial limits"], "correct": 0, "exp": "The table states microbial limits are very stringent for pharmaceutical water and less stringent for drinking water."}, {"slide": 83, "q": "Which of these is listed as an importance of pharmaceutical waters?", "options": ["Reduces the risk of pyrogen contamination in sterile preparations", "Increases production costs unnecessarily", "Reduces compliance with pharmacopoeial standards", "Eliminates the need for quality assurance"], "correct": 0, "exp": "Importance listed includes ensuring quality/safety of medicines, preventing microbial contamination, and reducing pyrogen contamination risk in sterile preparations."}, {"slide": 83, "q": "According to the final Summary, do packaged and bulk drinking water meet the purity requirements of pharmaceutical waters?", "options": ["No, they do not meet the stringent purity requirements of pharmaceutical waters", "Yes, they are identical in purity", "Yes, but only for injectable use", "They exceed pharmaceutical purity requirements"], "correct": 0, "exp": "The summary states packaged and bulk drinking water must comply with drinking water standards but do not meet the stringent purity requirements of pharmaceutical waters."}]}]}
+;
+
+/* ---------------- state ---------------- */
+const state = {
+  screen: 'home',            // 'home' | 'quiz' | 'results'
+  sectionIdx: null,
+  questions: [],              // shuffled working copy for current attempt
+  qIdx: 0,
+  score: 0,
+  answered: false,
+  selected: null,
+  missed: [],
+  bestScores: {}               // sectionId -> {score,total} best of session
+};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function prepareQuestions(section){
+  const qs = shuffle(section.questions).map(q=>{
+    const idxs = [0,1,2,3];
+    const shuffledIdxs = shuffle(idxs);
+    const options = shuffledIdxs.map(i=>q.options[i]);
+    const correct = shuffledIdxs.indexOf(q.correct);
+    return {slide:q.slide, q:q.q, options, correct, exp:q.exp};
+  });
+  return qs;
+}
+
+/* ---------------- navigation ---------------- */
+function goHome(){
+  state.screen = 'home';
+  render();
+}
+
+function startSection(idx){
+  const section = QUIZ_DATA.sections[idx];
+  state.screen = 'quiz';
+  state.sectionIdx = idx;
+  state.questions = prepareQuestions(section);
+  state.qIdx = 0;
+  state.score = 0;
+  state.answered = false;
+  state.selected = null;
+  state.missed = [];
+  render();
+}
+
+function selectOption(i){
+  if(state.answered) return;
+  state.answered = true;
+  state.selected = i;
+  const q = state.questions[state.qIdx];
+  if(i === q.correct){
+    state.score++;
+  } else {
+    state.missed.push({
+      q: q.q,
+      yourAnswer: q.options[i],
+      correctAnswer: q.options[q.correct],
+      exp: q.exp,
+      slide: q.slide
+    });
+  }
+  render();
+}
+
+function nextQuestion(){
+  if(state.qIdx < state.questions.length - 1){
+    state.qIdx++;
+    state.answered = false;
+    state.selected = null;
+    render();
+  } else {
+    const section = QUIZ_DATA.sections[state.sectionIdx];
+    const prev = state.bestScores[section.id];
+    if(!prev || state.score > prev.score){
+      state.bestScores[section.id] = {score: state.score, total: state.questions.length};
+    }
+    state.screen = 'results';
+    render();
+  }
+}
+
+function retrySection(){
+  startSection(state.sectionIdx);
+}
+
+/* ---------------- rendering ---------------- */
+function el(tag, attrs={}, children=[]){
+  const node = document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs)){
+    if(k === 'class') node.className = v;
+    else if(k === 'html') node.innerHTML = v;
+    else if(k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v);
+  }
+  (Array.isArray(children)?children:[children]).forEach(c=>{
+    if(c === null || c === undefined) return;
+    if(typeof c === 'string') node.appendChild(document.createTextNode(c));
+    else node.appendChild(c);
+  });
+  return node;
+}
+
+function bestTag(sectionId, total){
+  const best = state.bestScores[sectionId];
+  if(!best) return el('span',{class:'best none mono'},'NOT STARTED');
+  const pct = best.score/best.total;
+  const cls = pct >= 0.8 ? 'ok' : pct >= 0.5 ? 'mid' : 'low';
+  return el('span',{class:'best '+cls+' mono'}, 'BEST '+best.score+'/'+best.total);
+}
+
+function renderHome(){
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+
+  const totalQ = QUIZ_DATA.sections.reduce((s,sec)=>s+sec.questions.length,0);
+
+  const header = el('div',{},[
+    el('div',{class:'eyebrow'},[el('span',{class:'tick'}),'PCT 521 · MICROBIOLOGY OF THE PRODUCTION ENVIRONMENT']),
+    el('h1',{class:'home-title display'},'Cleanroom & Water Microbiology Review'),
+    el('p',{class:'home-sub'},'Multiple-choice flashcards built directly from Dr. A. O. Adeluola\u2019s slide deck. Pick a slide range below and work through it \u2014 each question is drawn straight from that section\u2019s content.'),
+    el('div',{class:'home-meta mono'},[
+      el('span',{},[el('b',{},String(QUIZ_DATA.sections.length)),' sections']),
+      el('span',{},[el('b',{},String(totalQ)),' questions']),
+      el('span',{},[el('b',{},'83'),' slides covered']),
+    ])
+  ]);
+  app.appendChild(header);
+
+  const grid = el('div',{class:'grid'});
+  QUIZ_DATA.sections.forEach((section, idx)=>{
+    const card = el('button',{class:'card', onclick:()=>startSection(idx)},[
+      el('div',{class:'card-top'},[
+        el('span',{class:'code-badge mono'}, 'SEC '+String(idx+1).padStart(2,'0')),
+        el('span',{class:'range-badge mono'}, section.range.toUpperCase())
+      ]),
+      el('h2',{class:'card-title'}, section.title),
+      el('div',{class:'card-bottom'},[
+        el('span',{class:'qcount'}, section.questions.length+' questions'),
+        bestTag(section.id, section.questions.length)
+      ])
+    ]);
+    grid.appendChild(card);
+  });
+  app.appendChild(grid);
+
+  app.appendChild(el('footer',{class:'note'},
+    'Covers slides 2\u201383 of "PCT 521: Microbiology of the Production Environment and Safety Issues" (Dr. A. O. Adeluola). Slide 1 (title) is excluded. Questions are grouped by slide range so you can review in step with the lecture. Your progress and scores are kept for this session only.'
+  ));
+}
+
+function renderQuiz(){
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+
+  const section = QUIZ_DATA.sections[state.sectionIdx];
+  const q = state.questions[state.qIdx];
+  const total = state.questions.length;
+
+  const topbar = el('div',{class:'quiz-topbar'},[
+    el('button',{class:'back-btn', onclick: goHome},'\u2190 All sections'),
+    el('div',{class:'quiz-stats'},[
+      el('span',{class:'stat-pill mono'}, 'Q '+String(state.qIdx+1).padStart(2,'0')+' / '+String(total).padStart(2,'0')),
+      el('span',{class:'stat-pill score mono'}, 'SCORE '+state.score+'/'+total)
+    ])
+  ]);
+  app.appendChild(topbar);
+
+  app.appendChild(el('h2',{class:'quiz-heading'}, section.title));
+
+  const track = el('div',{class:'progress-track'});
+  const fillPct = Math.round(((state.qIdx + (state.answered?1:0)) / total) * 100);
+  track.appendChild(el('div',{class:'progress-fill', style:'width:'+fillPct+'%'}));
+  app.appendChild(track);
+
+  const card = el('div',{class:'qcard'});
+  card.appendChild(el('div',{class:'qcard-top'},[
+    el('span',{class:'slide-tag mono'}, 'SLIDE '+String(q.slide).padStart(2,'0'))
+  ]));
+  card.appendChild(el('p',{class:'qtext'}, q.q));
+
+  const optsWrap = el('div',{class:'options'});
+  const letters = ['A','B','C','D'];
+  q.options.forEach((optText, i)=>{
+    let cls = 'opt';
+    if(state.answered){
+      if(i === q.correct) cls += ' correct';
+      else if(i === state.selected) cls += ' incorrect';
+      else cls += ' dim';
+    }
+    const btn = el('button',{
+      class: cls,
+      disabled: state.answered ? 'disabled' : null,
+      onclick: ()=>selectOption(i)
+    },[
+      el('span',{class:'opt-letter'}, letters[i]),
+      el('span',{}, optText)
+    ]);
+    if(!state.answered) btn.removeAttribute('disabled');
+    optsWrap.appendChild(btn);
+  });
+  card.appendChild(optsWrap);
+
+  if(state.answered){
+    const isCorrect = state.selected === q.correct;
+    const fb = el('div',{class:'feedback '+(isCorrect?'correct':'incorrect')},[
+      el('span',{class:'feedback-label'}, isCorrect ? 'Correct' : 'Not quite'),
+      el('span',{class:'feedback-body'}, q.exp)
+    ]);
+    card.appendChild(fb);
+
+    const row = el('div',{class:'next-row'},[
+      el('button',{class:'btn', onclick: nextQuestion},
+        state.qIdx < total - 1 ? 'Next question \u2192' : 'See results \u2192')
+    ]);
+    card.appendChild(row);
+  }
+
+  app.appendChild(card);
+}
+
+function renderResults(){
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+
+  const section = QUIZ_DATA.sections[state.sectionIdx];
+  const total = state.questions.length;
+  const pct = state.score/total;
+  let label;
+  if(pct === 1) label = 'Perfect \u2014 full command of this section.';
+  else if(pct >= 0.8) label = 'Strong grasp of this section.';
+  else if(pct >= 0.5) label = 'Solid start \u2014 a bit more review will help.';
+  else label = 'Worth another pass through these slides.';
+
+  const hero = el('div',{class:'results-hero'},[
+    el('div',{class:'eyebrow', style:'justify-content:center;'},[el('span',{class:'tick'}), section.range.toUpperCase()]),
+    el('div',{class:'results-score display'},[String(state.score), el('span',{class:'results-frac'},'/ '+total)]),
+    el('div',{class:'results-label'}, label),
+    el('div',{class:'results-actions'},[
+      el('button',{class:'btn outline', onclick: retrySection},'Retry this section'),
+      el('button',{class:'btn', onclick: goHome},'Back to all sections')
+    ])
+  ]);
+  app.appendChild(hero);
+
+  if(state.missed.length === 0){
+    app.appendChild(el('p',{class:'all-correct'},'Every question answered correctly \u2014 nothing to review.'));
+  } else {
+    app.appendChild(el('h3',{class:'review-heading'}, 'Review missed questions ('+state.missed.length+')'));
+    state.missed.forEach(m=>{
+      app.appendChild(el('div',{class:'review-item'},[
+        el('span',{class:'rslide mono'}, 'SLIDE '+String(m.slide).padStart(2,'0')),
+        el('div',{class:'rq'}, m.q),
+        el('div',{class:'ryour'}, '\u2716 Your answer: '+m.yourAnswer),
+        el('div',{class:'rcorrect'}, '\u2713 Correct answer: '+m.correctAnswer),
+        el('div',{class:'rexp'}, m.exp)
+      ]));
+    });
+  }
+}
+
+function render(){
+  if(state.screen === 'home') renderHome();
+  else if(state.screen === 'quiz') renderQuiz();
+  else if(state.screen === 'results') renderResults();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+render();
+</script>
+</body>
+</html>
